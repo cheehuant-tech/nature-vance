@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the beauty of nature through the Nature Vance gallery, featuring forests, wildlife, biodiversity, and conservation.">
+
+    <title>Nature Gallery | Nature Vance</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">NATURE VANCE</a>
+
+        <button class="nav-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="endangered.html">Animals</a>
+            <a href="forests.html">Forests</a>
+            <a href="facts.html">Facts & Figures</a>
+            <a href="conservation.html">Conservation</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="donation.html" class="nav-donate">Support Nature</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="container hero-content">
+
+        <p class="hero-kicker">DISCOVER THE BEAUTY OF OUR PLANET</p>
+
+        <h1>Nature Gallery</h1>
+
+        <p>
+            Explore the beauty of forests, wildlife, and natural
+            ecosystems. Every photograph reminds us why protecting
+            our planet matters.
+        </p>
+
+        <div class="btn-row">
+            <a href="#gallery" class="btn btn-green">
+                Explore Gallery
+            </a>
+
+            <a href="conservation.html" class="btn btn-outline">
+                Protect Nature
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section section-white">
+    <div class="container">
+
+        <p class="eyebrow">A WORLD WORTH PROTECTING</p>
+
+        <h2 class="section-title">
+            Discover Nature Through Pictures
+        </h2>
+
+        <p class="section-intro">
+            Nature is home to countless plants, animals, and
+            ecosystems. Forests provide shelter for wildlife,
+            while biodiversity keeps our natural environment
+            healthy and balanced.
+        </p>
+
+        <p class="section-intro">
+            This gallery highlights the beauty of life on land
+            and encourages everyone to appreciate and protect
+            the natural world.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- GALLERY -->
+<section class="section section-sage" id="gallery">
+    <div class="container">
+
+        <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+
+        <h2 class="section-title">
+            Explore the Natural World
+        </h2>
+
+        <p class="section-intro">
+            Select a category to explore different parts of
+            our natural environment.
+        </p>
+
+        <!-- FILTER BUTTONS -->
+        <div class="filter-row">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="forest">
+                Forests
+            </button>
+
+            <button class="filter-btn" data-filter="wildlife">
+                Wildlife
+            </button>
+
+            <button class="filter-btn" data-filter="nature">
+                Nature
+            </button>
+
+            <button class="filter-btn" data-filter="conservation">
+                Conservation
+            </button>
+
+        </div>
+
+
+        <!-- GALLERY IMAGES -->
+        <div class="gallery-grid">
+
+            <article class="gallery-tile" data-category="forest">
+                <img
+                    src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85"
+                    alt="Green forest filled with tall trees"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Tropical Forest</h3>
+                    <p>Forests provide essential habitats for wildlife.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="wildlife">
+                <img
+                    src="https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1000&q=85"
+                    alt="Wild elephant in its natural habitat"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Wild Elephants</h3>
+                    <p>Wildlife plays an important role in ecosystems.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="nature">
+                <img
+                    src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85"
+                    alt="Sunlight passing through a green woodland"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Forest Landscape</h3>
+                    <p>Natural landscapes support biodiversity.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="wildlife">
+                <img
+                    src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=85"
+                    alt="Giraffe standing in a natural grassland"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Wild Giraffe</h3>
+                    <p>Grassland ecosystems support many wildlife species.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="nature">
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+                    alt="Beautiful natural mountain landscape"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Natural Landscape</h3>
+                    <p>Healthy ecosystems are important for life on Earth.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="wildlife">
+                <img
+                    src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1000&q=85"
+                    alt="Wild tiger resting in its habitat"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Wild Tiger</h3>
+                    <p>Protecting habitats helps threatened species survive.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="forest">
+                <img
+                    src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85"
+                    alt="Dense woodland with green trees"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Forest Ecosystem</h3>
+                    <p>Forests help maintain ecological balance.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="wildlife">
+                <img
+                    src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1000&q=85"
+                    alt="Wild lion in its natural environment"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Wild Lion</h3>
+                    <p>Wild animals are essential parts of biodiversity.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="conservation">
+                <img
+                    src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85"
+                    alt="Green plants growing in a natural environment"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Growing Green</h3>
+                    <p>Restoring natural environments supports biodiversity.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="forest">
+                <img
+                    src="https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1000&q=85"
+                    alt="Tall trees in a beautiful forest"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Forest Protection</h3>
+                    <p>Protecting forests helps preserve natural habitats.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="nature">
+                <img
+                    src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85"
+                    alt="Sunrise over a natural green landscape"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Natural Beauty</h3>
+                    <p>Nature provides essential resources for living things.</p>
+                </div>
+            </article>
+
+
+            <article class="gallery-tile" data-category="conservation">
+                <img
+                    src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85"
+                    alt="Healthy green plants growing together"
+                    loading="lazy">
+
+                <div class="gallery-caption">
+                    <h3>Green Living</h3>
+                    <p>Small environmental actions can make a difference.</p>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHY PHOTOGRAPHS MATTER -->
+<section class="section section-white">
+    <div class="container grid-2">
+
+        <div>
+            <p class="eyebrow">RAISING ENVIRONMENTAL AWARENESS</p>
+
+            <h2 class="section-title">
+                Why Nature Deserves Our Protection
+            </h2>
+
+            <p>
+                Photographs allow us to appreciate the beauty
+                of the natural world and understand the importance
+                of protecting it.
+            </p>
+
+            <p>
+                When forests are destroyed and wildlife habitats
+                disappear, the balance of nature is affected.
+                Protecting these environments is essential for
+                future generations.
+            </p>
+
+            <p>
+                Through education and awareness, we can encourage
+                more people to take responsibility for the planet.
+            </p>
+
+            <a href="about.html" class="btn btn-green">
+                Learn More About Nature Vance
+            </a>
+        </div>
+
+        <div class="feature-image">
+            <img
+                src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautiful forest environment"
+                loading="lazy">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="section section-dark">
+    <div class="container cta">
+
+        <p class="eyebrow">OUR PLANET, OUR RESPONSIBILITY</p>
+
+        <h2>Protect Nature. Protect Our Future.</h2>
+
+        <p>
+            Every forest, every animal, and every natural
+            ecosystem deserves protection. Start with small
+            actions and encourage others to do the same.
+        </p>
+
+        <div class="btn-row">
+            <a href="conservation.html" class="btn btn-green">
+                Discover Conservation Actions
+            </a>
+
+            <a href="contact.html" class="btn btn-outline">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>NATURE VANCE</h3>
+
+                <p>
+                    A web-based environmental awareness platform
+                    dedicated to promoting SDG 15 – Life on Land.
+                    Together, we can help protect our planet's
+                    natural environment.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="endangered.html">Animals</a>
+                    <a href="forests.html">Forests</a>
+                    <a href="facts.html">Facts & Figures</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Explore More</h3>
+
+                <div class="footer-links">
+                    <a href="conservation.html">Conservation</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="donation.html">Support Nature</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="https://sdgs.un.org/goals/goal15"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        United Nations SDG 15
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>DO NOT BURN FORESTS – SAVE OUR WILDLIFE.</p>
+
+            <p>
+                &copy; <span data-current-year>2026</span>
+                Nature Vance. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

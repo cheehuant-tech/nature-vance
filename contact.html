@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Contact Nature Vance to share feedback, ask questions, and support environmental awareness.">
+
+    <title>Contact Us | Nature Vance</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">NATURE VANCE</a>
+
+        <button class="nav-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="endangered.html">Animals</a>
+            <a href="forests.html">Forests</a>
+            <a href="facts.html">Facts & Figures</a>
+            <a href="conservation.html">Conservation</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="donation.html" class="nav-donate">Support Nature</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="container hero-content">
+
+        <p class="hero-kicker">WE WOULD LOVE TO HEAR FROM YOU</p>
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have a question, suggestion, or idea?
+            Get in touch with Nature Vance.
+            Your feedback helps us improve environmental awareness
+            and encourage positive action.
+        </p>
+
+        <div class="btn-row">
+            <a href="#contact-form" class="btn btn-green">
+                Send a Message
+            </a>
+
+            <a href="about.html" class="btn btn-outline">
+                About Nature Vance
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT INFORMATION -->
+<section class="section section-white">
+
+    <div class="container">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h2 class="section-title">
+            We Welcome Your Feedback
+        </h2>
+
+        <p class="section-intro">
+            Nature Vance aims to make environmental information
+            easier to understand and encourage people to protect
+            life on land. We welcome your questions and suggestions.
+        </p>
+
+        <div class="grid-3">
+
+            <article class="icon-card">
+                <h3>General Enquiries</h3>
+                <p>
+                    Contact us if you have questions about the
+                    Nature Vance website or its information.
+                </p>
+            </article>
+
+            <article class="icon-card">
+                <h3>Suggestions</h3>
+                <p>
+                    Share your ideas on how we can improve
+                    the website and its environmental content.
+                </p>
+            </article>
+
+            <article class="icon-card">
+                <h3>Environmental Awareness</h3>
+                <p>
+                    Share your thoughts about wildlife protection,
+                    forest conservation, and SDG 15.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT FORM -->
+<section class="section section-sage" id="contact-form">
+
+    <div class="container">
+
+        <p class="eyebrow">SEND US A MESSAGE</p>
+
+        <h2 class="section-title">
+            Contact Form
+        </h2>
+
+        <p class="section-intro">
+            Complete the form below. Your message will be
+            submitted to the Nature Vance administrator.
+        </p>
+
+        <div class="form-wrap">
+
+            <form
+                id="contactEmailForm"
+                action="https://formsubmit.co/cheehuant@gmail.com"
+                method="POST">
+
+                <!-- EMAIL SETTINGS -->
+                <input type="hidden"
+                       name="_subject"
+                       value="New Message from Nature Vance Contact Form">
+
+                <input type="hidden"
+                       name="_template"
+                       value="table">
+
+                <input type="hidden"
+                       name="_captcha"
+                       value="true">
+
+                <!-- NAME AND EMAIL -->
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="contactName">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="Full Name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="contactEmail">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="contactEmail"
+                            name="Email Address"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+                <div class="form-group">
+
+                    <label for="contactSubject">
+                        Subject *
+                    </label>
+
+                    <select
+                        id="contactSubject"
+                        name="Subject"
+                        required>
+
+                        <option value="">
+                            Select a subject
+                        </option>
+
+                        <option value="General Enquiry">
+                            General Enquiry
+                        </option>
+
+                        <option value="Website Feedback">
+                            Website Feedback
+                        </option>
+
+                        <option value="Environmental Awareness">
+                            Environmental Awareness
+                        </option>
+
+                        <option value="Wildlife Conservation">
+                            Wildlife Conservation
+                        </option>
+
+                        <option value="Forest Protection">
+                            Forest Protection
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="contactMessage">
+                        Your Message *
+                    </label>
+
+                    <textarea
+                        id="contactMessage"
+                        name="Message"
+                        rows="7"
+                        placeholder="Write your message here..."
+                        required></textarea>
+
+                </div>
+
+
+                <!-- CONFIRMATION -->
+                <div class="form-group">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="Information Confirmation"
+                            value="Confirmed"
+                            required>
+
+                        I confirm that the information provided
+                        is accurate.
+                    </label>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="btn-row">
+
+                    <button
+                        type="submit"
+                        class="btn btn-green">
+                        Send Message
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="btn btn-outline">
+                        Clear Form
+                    </button>
+
+                </div>
+
+                <p class="caption">
+                    Please do not include passwords, bank details,
+                    or other sensitive personal information.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENVIRONMENTAL MESSAGE -->
+<section class="section section-dark">
+
+    <div class="container cta">
+
+        <p class="eyebrow">OUR SHARED RESPONSIBILITY</p>
+
+        <h2>Be Part of the Change</h2>
+
+        <p>
+            Protecting life on land starts with awareness
+            and responsible actions. Every voice matters
+            when it comes to protecting our natural world.
+        </p>
+
+        <div class="btn-row">
+
+            <a href="conservation.html" class="btn btn-green">
+                Discover Conservation
+            </a>
+
+            <a href="endangered.html" class="btn btn-outline">
+                Explore Wildlife
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>NATURE VANCE</h3>
+
+                <p>
+                    A web-based environmental awareness platform
+                    dedicated to promoting SDG 15 – Life on Land.
+                    Together, we can help protect our planet's
+                    natural environment.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="endangered.html">Animals</a>
+                    <a href="forests.html">Forests</a>
+                    <a href="facts.html">Facts & Figures</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Explore More</h3>
+
+                <div class="footer-links">
+                    <a href="conservation.html">Conservation</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="donation.html">Support Nature</a>
+                    <a href="contact.html">Contact</a>
+
+                    <a href="https://sdgs.un.org/goals/goal15"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        United Nations SDG 15
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>DO NOT BURN FORESTS – SAVE OUR WILDLIFE.</p>
+
+            <p>
+                &copy; <span data-current-year>2026</span>
+                Nature Vance. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

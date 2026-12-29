@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore terrestrial animal species from the global GBIF biodiversity database.">
+<title>Global Animal Database | Nature Vance</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+<style>
+.animal-hero{
+    background:linear-gradient(rgba(10,35,24,.76),rgba(10,35,24,.76)),
+    url("https://images.unsplash.com/photo-1511497584788-876760111969?w=1600") center/cover;
+    color:white;text-align:center;padding:90px 20px;
+}
+.animal-hero h1{color:white;font-size:clamp(38px,6vw,62px);margin:15px 0}
+.animal-hero p{color:white;max-width:780px;margin:12px auto;line-height:1.8}
+.animal-area{max-width:1250px;width:92%;margin:auto;padding:55px 0}
+.animal-heading{text-align:center;margin-bottom:30px}
+.animal-heading h2{color:#244c34;font-size:36px}
+.animal-heading p{color:#68766b;line-height:1.8}
+.database-info{
+    background:#eaf1e7;border-left:5px solid #47764c;
+    border-radius:8px;padding:18px;margin-bottom:25px;
+    color:#36563c;line-height:1.7;
+}
+.animal-controls{
+    background:white;padding:24px;border-radius:14px;
+    box-shadow:0 5px 22px #0001;margin-bottom:25px;
+}
+.animal-search-row{
+    display:grid;grid-template-columns:1fr 230px;gap:12px;margin-bottom:20px;
+}
+.animal-controls input,.animal-controls select{
+    width:100%;padding:14px;border:1px solid #d5dfd3;
+    border-radius:8px;font-size:15px;background:white;
+}
+.animal-filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.animal-filter{
+    border:1px solid #d5dfd3;background:#f4f7f1;
+    color:#35533b;padding:10px 16px;border-radius:25px;cursor:pointer;
+}
+.animal-filter.active,.animal-filter:hover{background:#244c34;color:white}
+.animal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.animal-actions button{
+    padding:11px 18px;border:0;border-radius:7px;
+    background:#244c34;color:white;cursor:pointer;
+}
+.animal-actions button:disabled{background:#aab5a8;cursor:not-allowed}
+.animal-status{
+    display:flex;justify-content:space-between;gap:10px;
+    flex-wrap:wrap;margin:20px 0;color:#53645a;
+}
+.animal-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+}
+.animal-card{
+    background:white;border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 22px #0001;display:flex;flex-direction:column;
+    transition:.2s;min-width:0;
+}
+.animal-card:hover{transform:translateY(-4px)}
+.animal-picture{
+    width:100%;height:235px;background:#e5ebdf;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+}
+.animal-picture img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-message{padding:20px;text-align:center;color:#526b55;font-size:14px}
+.animal-content{padding:20px;display:flex;flex-direction:column;flex:1}
+.animal-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.animal-tag{
+    background:#eaf1e7;color:#426346;padding:6px 10px;
+    border-radius:20px;font-size:11px;font-weight:700;
+}
+.animal-content h3{color:#244c34;font-size:20px;margin:5px 0}
+.animal-scientific{font-style:italic;color:#78847a;font-size:13px;margin-bottom:12px}
+.animal-content p{color:#667268;font-size:14px;line-height:1.7;margin-bottom:12px}
+.animal-content a{color:#426b47;font-size:13px;overflow-wrap:anywhere}
+.animal-detail{
+    margin-top:auto;background:#244c34;color:white;border:0;
+    padding:12px;border-radius:8px;cursor:pointer;
+}
+.animal-detail:hover{background:#3d704a}
+.animal-message{
+    grid-column:1/-1;text-align:center;padding:40px;
+    background:white;border-radius:12px;line-height:1.8;
+}
+.animal-loading{
+    grid-column:1/-1;text-align:center;padding:50px;
+    background:white;border-radius:12px;color:#47604b;
+}
+.animal-pagination{
+    display:flex;justify-content:center;align-items:center;
+    gap:16px;margin-top:30px;flex-wrap:wrap;
+}
+.animal-pagination button{
+    background:#244c34;color:white;border:0;
+    padding:12px 22px;border-radius:8px;cursor:pointer;
+}
+.animal-pagination button:disabled{background:#b9c3b8;cursor:not-allowed}
+.animal-modal{
+    display:none;position:fixed;inset:0;background:#000b;
+    z-index:99999;align-items:center;justify-content:center;padding:20px;
+}
+.animal-modal.show{display:flex}
+.animal-modal-box{
+    background:white;border-radius:15px;padding:30px;
+    max-width:650px;width:100%;max-height:85vh;
+    overflow:auto;position:relative;
+}
+.animal-modal-box h2{color:#244c34}
+.animal-modal-box p{line-height:1.8;color:#59685c;margin:12px 0}
+.animal-modal-close{
+    position:absolute;right:15px;top:10px;
+    border:0;background:none;font-size:30px;cursor:pointer;
+}
+.animal-help{background:#e9efe5;text-align:center;padding:60px 20px}
+.animal-help h2{color:#244c34}
+.animal-help p{max-width:750px;margin:15px auto;line-height:1.8;color:#56665a}
+.api-note{font-size:12px;color:#7a847b;line-height:1.7;margin-top:25px}
+@media(max-width:900px){.animal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+    .animal-grid{grid-template-columns:1fr}
+    .animal-search-row{grid-template-columns:1fr}
+    .animal-hero{padding:65px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<nav class="navbar container">
+<a href="index.html" class="brand">NATURE VANCE</a>
+<button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="endangered.html">Animals</a>
+<a href="forests.html">Forests</a>
+<a href="facts.html">Facts & Figures</a>
+<a href="conservation.html">Conservation</a>
+<a href="gallery.html">Gallery</a>
+<a href="donation.html" class="nav-donate">Support Nature</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="animal-hero">
+<p>SDG 15 — LIFE ON LAND</p>
+<h1>Global Animal Database</h1>
+<p>Discover terrestrial wildlife from around the world using biodiversity information from the Global Biodiversity Information Facility.</p>
+</section>
+
+<section class="animal-area">
+
+<div class="animal-heading">
+<p>GLOBAL BIODIVERSITY COLLECTION</p>
+<h2>Explore the Animal Kingdom</h2>
+<p>Search animal species, scientific names, classifications and conservation information.</p>
+</div>
+
+<div class="database-info">
+<strong>Powered by GBIF</strong><br>
+This page retrieves animal species information dynamically from the GBIF biodiversity database. Animal records and photographs depend on the data available from contributing institutions.
+</div>
+
+<div class="animal-controls">
+
+<div class="animal-search-row">
+<input id="animalSearch" type="search" placeholder="Search Tiger, Elephant, Panthera tigris...">
+<select id="animalStatus">
+<option value="all">All Conservation Statuses</option>
+<option value="CR">Critically Endangered</option>
+<option value="EN">Endangered</option>
+<option value="VU">Vulnerable</option>
+<option value="NT">Near Threatened</option>
+<option value="LC">Least Concern</option>
+</select>
+</div>
+
+<strong>Animal Categories</strong>
+<div class="animal-filters">
+<button class="animal-filter active" data-category="all">All Land Animals</button>
+<button class="animal-filter" data-category="359">Mammals</button>
+<button class="animal-filter" data-category="212">Birds</button>
+<button class="animal-filter" data-category="358">Reptiles</button>
+<button class="animal-filter" data-category="131">Amphibians</button>
+<button class="animal-filter" data-category="216">Insects</button>
+</div>
+
+<div class="animal-actions">
+<button id="searchButton">Search Database</button>
+<button id="resetButton">Reset Filters</button>
+</div>
+
+</div>
+
+<div class="animal-status">
+<strong id="animalCount">Connecting to global database...</strong>
+<span id="animalPageInfo">Page 1</span>
+</div>
+
+<div class="animal-grid" id="animalGrid">
+<div class="animal-loading">Loading animal species from GBIF...</div>
+</div>
+
+<div class="animal-pagination">
+<button id="previousButton" disabled>Previous</button>
+<strong id="animalPage">Page 1</strong>
+<button id="nextButton" disabled>Next</button>
+</div>
+
+<p class="api-note">
+Data source: GBIF species and occurrence APIs. Photographs may be supplied by GBIF occurrence records. Image credits and licences are displayed when provided by the source. Conservation assessments are not available for every species.
+</p>
+
+</section>
+
+<section class="animal-help">
+<h2>Protect Life on Land</h2>
+<p>Wildlife and biodiversity are essential to healthy ecosystems. Protecting natural habitats helps safeguard the future of our planet.</p>
+<a href="conservation.html" class="btn btn-green">Discover How to Help</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="container footer-grid">
+<div>
+<h3>NATURE VANCE</h3>
+<p>Promoting environmental awareness and protecting biodiversity through education and responsible action.</p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="endangered.html">Animals</a>
+<a href="forests.html">Forests</a>
+</div>
+</div>
+<div>
+<h4>Explore More</h4>
+<div class="footer-links">
+<a href="facts.html">Facts & Figures</a>
+<a href="conservation.html">Conservation</a>
+<a href="gallery.html">Gallery</a>
+<a href="donation.html">Support Nature</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+</div>
+<div class="container footer-bottom">
+<p>DO NOT BURN FORESTS – SAVE OUR WILDLIFE.</p>
+<p>© <span data-current-year></span> Nature Vance. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="animal-modal" id="animalModal">
+<div class="animal-modal-box">
+<button class="animal-modal-close" id="modalClose">&times;</button>
+<h2 id="modalName"></h2>
+<p id="modalScientific"></p>
+<div id="modalInfo"></div>
+</div>
+</div>
+
+<script>
+const API = "https://api.gbif.org/v1";
+
+const grid = document.getElementById("animalGrid");
+const searchInput = document.getElementById("animalSearch");
+const statusSelect = document.getElementById("animalStatus");
+
+const PAGE_SIZE = 12;
+
+let currentPage = 0;
+let currentCategory = "all";
+let currentResults = [];
+let totalResults = 0;
+let currentRequest = 0;
+
+const classNames = {
+"359":"Mammalia",
+"212":"Aves",
+"358":"Reptilia",
+"131":"Amphibia",
+"216":"Insecta"
+};
+
+const statusNames = {
+CR:"Critically Endangered",
+EN:"Endangered",
+VU:"Vulnerable",
+NT:"Near Threatened",
+LC:"Least Concern",
+EW:"Extinct in the Wild",
+EX:"Extinct"
+};
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+async function fetchJSON(url){
+const response = await fetch(url);
+if(!response.ok){
+throw new Error("Database request failed: " + response.status);
+}
+return response.json();
+}
+
+function buildSpeciesURL(){
+const params = new URLSearchParams();
+
+params.set("rank","SPECIES");
+params.set("status","ACCEPTED");
+params.set("habitat","TERRESTRIAL");
+params.set("limit",String(PAGE_SIZE));
+params.set("offset",String(currentPage * PAGE_SIZE));
+params.set("hl","true");
+
+const query = searchInput.value.trim();
+
+if(query){
+params.set("q",query);
+}
+
+if(currentCategory !== "all"){
+params.set("higherTaxonKey",currentCategory);
+}else{
+params.set("higherTaxonKey","1");
+}
+
+if(statusSelect.value !== "all"){
+params.set("threatStatus",statusSelect.value);
+}
+
+return API + "/species/search?" + params.toString();
+}
+
+function getAnimalGroup(animal){
+if(animal.class){
+return animal.class;
+}
+return "Animalia";
+}
+
+function renderStatus(status){
+if(!status){
+return "Assessment unavailable";
+}
+return statusNames[status] || status;
+}
+
+async function loadAnimals(){
+const requestNumber = ++currentRequest;
+
+grid.innerHTML = '<div class="animal-loading">Loading species from the global database...</div>';
+
+document.getElementById("animalCount").textContent = "Loading database...";
+document.getElementById("previousButton").disabled = true;
+document.getElementById("nextButton").disabled = true;
+
+try{
+const url = buildSpeciesURL();
+const data = await fetchJSON(url);
+
+if(requestNumber !== currentRequest) return;
+
+currentResults = data.results || [];
+totalResults = data.count || 0;
+
+renderAnimals();
+
+}catch(error){
+if(requestNumber !== currentRequest) return;
+
+grid.innerHTML = `
+<div class="animal-message">
+<h3>Unable to connect to the animal database</h3>
+<p>${escapeHTML(error.message)}</p>
+<p>Please check your internet connection and try again.</p>
+<button onclick="loadAnimals()" class="animal-detail">Try Again</button>
+</div>`;
+document.getElementById("animalCount").textContent = "Database connection error";
+}
+}
+
+function renderAnimals(){
+const pageCount = Math.max(1,Math.ceil(totalResults/PAGE_SIZE));
+
+document.getElementById("animalCount").textContent =
+totalResults.toLocaleString() + " matching species in GBIF";
+
+document.getElementById("animalPageInfo").textContent =
+"Page " + (currentPage+1) + " of " + pageCount;
+
+document.getElementById("animalPage").textContent =
+"Page " + (currentPage+1);
+
+document.getElementById("previousButton").disabled = currentPage === 0;
+
+document.getElementById("nextButton").disabled =
+(currentPage+1)*PAGE_SIZE >= totalResults;
+
+if(!currentResults.length){
+grid.innerHTML = `
+<div class="animal-message">
+<h3>No animal species found</h3>
+<p>Try another animal name or category.</p>
+</div>`;
+return;
+}
+
+grid.innerHTML = currentResults.map((animal,index)=>`
+<article class="animal-card">
+<div class="animal-picture" id="animal-photo-${index}">
+<div class="photo-message">Loading animal photograph...</div>
+</div>
+
+<div class="animal-content">
+
+<div class="animal-tags">
+<span class="animal-tag">${escapeHTML(getAnimalGroup(animal))}</span>
+<span class="animal-tag">${escapeHTML(renderStatus(animal.threatStatus))}</span>
+</div>
+
+<h3>${escapeHTML(animal.vernacularName || animal.canonicalName || animal.scientificName)}</h3>
+
+<div class="animal-scientific">
+${escapeHTML(animal.scientificName || "Scientific name unavailable")}
+</div>
+
+<p><strong>Family:</strong> ${escapeHTML(animal.family || "Not available")}</p>
+<p><strong>Genus:</strong> ${escapeHTML(animal.genus || "Not available")}</p>
+
+<a href="https://www.gbif.org/species/${encodeURIComponent(animal.key)}"
+target="_blank" rel="noopener noreferrer">
+View GBIF species record
+</a>
+
+<button class="animal-detail" data-index="${index}">
+View Animal Details
+</button>
+
+</div>
+</article>
+`).join("");
+
+grid.querySelectorAll(".animal-detail").forEach(button=>{
+button.addEventListener("click",()=>{
+showDetails(currentResults[Number(button.dataset.index)]);
+});
+});
+
+// Load photographs for the visible page only.
+currentResults.forEach((animal,index)=>{
+loadAnimalPhoto(animal,index);
+});
+}
+
+async function loadAnimalPhoto(animal,index){
+const container = document.getElementById("animal-photo-"+index);
+if(!container || !animal.key) return;
+
+try{
+const params = new URLSearchParams({
+taxon_key:String(animal.key),
+media_type:"StillImage",
+limit:"1"
+});
+
+const data = await fetchJSON(API+"/occurrence/search?"+params.toString());
+
+if(!container.isConnected) return;
+
+let image = null;
+let imageRecord = null;
+
+for(const record of (data.results || [])){
+if(record.media && record.media.length){
+image = record.media.find(m =>
+m.type === "StillImage" && m.identifier
+);
+if(image){
+imageRecord = record;
+break;
+}
+}
+}
+
+if(!image){
+container.innerHTML = '<div class="photo-message">Photograph not available for this species.</div>';
+return;
+}
+
+const img = document.createElement("img");
+img.alt = animal.scientificName || "Animal photograph";
+img.loading = "lazy";
+img.referrerPolicy = "no-referrer";
+img.src = image.identifier;
+
+img.onerror = ()=>{
+container.innerHTML = '<div class="photo-message">Photograph could not be loaded.</div>';
+};
+
+container.innerHTML = "";
+container.appendChild(img);
+
+const credit = document.createElement("div");
+credit.style.cssText = "font-size:10px;color:#fff;background:#0009;padding:4px 7px;position:absolute;bottom:0;left:0;max-width:100%;overflow-wrap:anywhere";
+credit.textContent = image.creator || "GBIF image record";
+container.appendChild(credit);
+
+}catch(error){
+if(container.isConnected){
+container.innerHTML = '<div class="photo-message">No photograph available.</div>';
+}
+}
+}
+
+function showDetails(animal){
+const name = animal.vernacularName || animal.canonicalName || animal.scientificName;
+
+document.getElementById("modalName").textContent =
+name || "Animal Details";
+
+document.getElementById("modalScientific").textContent =
+animal.scientificName || "";
+
+document.getElementById("modalInfo").innerHTML = `
+<p><strong>Kingdom:</strong> ${escapeHTML(animal.kingdom || "Animalia")}</p>
+<p><strong>Phylum:</strong> ${escapeHTML(animal.phylum || "Not available")}</p>
+<p><strong>Class:</strong> ${escapeHTML(animal.class || "Not available")}</p>
+<p><strong>Order:</strong> ${escapeHTML(animal.order || "Not available")}</p>
+<p><strong>Family:</strong> ${escapeHTML(animal.family || "Not available")}</p>
+<p><strong>Genus:</strong> ${escapeHTML(animal.genus || "Not available")}</p>
+<p><strong>Species:</strong> ${escapeHTML(animal.species || animal.canonicalName || "Not available")}</p>
+<p><strong>Conservation Status:</strong> ${escapeHTML(renderStatus(animal.threatStatus))}</p>
+<p><strong>Taxonomic Status:</strong> ${escapeHTML(animal.taxonomicStatus || "Not available")}</p>
+<p><a href="https://www.gbif.org/species/${encodeURIComponent(animal.key)}" target="_blank" rel="noopener noreferrer">Open full GBIF record</a></p>
+`;
+
+document.getElementById("animalModal").classList.add("show");
+document.body.style.overflow = "hidden";
+}
+
+function closeModal(){
+document.getElementById("animalModal").classList.remove("show");
+document.body.style.overflow = "";
+}
+
+function resetFilters(){
+searchInput.value = "";
+statusSelect.value = "all";
+currentCategory = "all";
+currentPage = 0;
+
+document.querySelectorAll(".animal-filter").forEach(button=>{
+button.classList.toggle("active",button.dataset.category==="all");
+});
+
+loadAnimals();
+}
+
+document.getElementById("searchButton").addEventListener("click",()=>{
+currentPage = 0;
+loadAnimals();
+});
+
+searchInput.addEventListener("keydown",event=>{
+if(event.key==="Enter"){
+currentPage=0;
+loadAnimals();
+}
+});
+
+statusSelect.addEventListener("change",()=>{
+currentPage=0;
+loadAnimals();
+});
+
+document.querySelectorAll(".animal-filter").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".animal-filter").forEach(b=>{
+b.classList.remove("active");
+});
+
+button.classList.add("active");
+currentCategory=button.dataset.category;
+currentPage=0;
+loadAnimals();
+});
+});
+
+document.getElementById("resetButton").addEventListener("click",resetFilters);
+
+document.getElementById("previousButton").addEventListener("click",()=>{
+if(currentPage>0){
+currentPage--;
+loadAnimals();
+window.scrollTo({top:450,behavior:"smooth"});
+}
+});
+
+document.getElementById("nextButton").addEventListener("click",()=>{
+if((currentPage+1)*PAGE_SIZE<totalResults){
+currentPage++;
+loadAnimals();
+window.scrollTo({top:450,behavior:"smooth"});
+}
+});
+
+document.getElementById("modalClose").addEventListener("click",closeModal);
+
+document.getElementById("animalModal").addEventListener("click",event=>{
+if(event.target.id==="animalModal")closeModal();
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeModal();
+});
+
+loadAnimals();
+</script>
+
+</body>
+</html>

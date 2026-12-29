@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Support environmental conservation and help protect forests, wildlife, and biodiversity through Nature Vance.">
+
+    <title>Support Nature | Nature Vance</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">NATURE VANCE</a>
+
+        <button class="nav-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="endangered.html">Animals</a>
+            <a href="forests.html">Forests</a>
+            <a href="facts.html">Facts & Figures</a>
+            <a href="conservation.html">Conservation</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="donation.html" class="nav-donate">Support Nature</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="container hero-content">
+
+        <p class="hero-kicker">MAKE A DIFFERENCE</p>
+
+        <h1>Support Nature</h1>
+
+        <p>
+            Every contribution can help support environmental
+            awareness and conservation efforts. Together,
+            we can help protect forests, wildlife, and biodiversity.
+        </p>
+
+        <div class="btn-row">
+            <a href="#donation-form" class="btn btn-green">
+                Make a Contribution
+            </a>
+
+            <a href="conservation.html" class="btn btn-outline">
+                Learn About Conservation
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section section-white">
+    <div class="container">
+
+        <p class="eyebrow">WHY YOUR SUPPORT MATTERS</p>
+
+        <h2 class="section-title">
+            Together, We Can Protect Our Planet
+        </h2>
+
+        <p class="section-intro">
+            Environmental conservation requires awareness,
+            responsibility, and support from individuals
+            and communities.
+        </p>
+
+        <div class="grid-3">
+
+            <article class="icon-card">
+                <h3>Protect Wildlife</h3>
+                <p>
+                    Support awareness and conservation initiatives
+                    that help protect endangered animals and
+                    their natural habitats.
+                </p>
+            </article>
+
+            <article class="icon-card">
+                <h3>Preserve Forests</h3>
+                <p>
+                    Encourage forest protection, responsible
+                    resource use, and ecosystem restoration.
+                </p>
+            </article>
+
+            <article class="icon-card">
+                <h3>Promote Awareness</h3>
+                <p>
+                    Help spread environmental knowledge and
+                    encourage more people to protect nature.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DONATION FORM -->
+<section class="section section-sage" id="donation-form">
+
+    <div class="container">
+
+        <p class="eyebrow">YOUR SUPPORT MAKES A DIFFERENCE</p>
+
+        <h2 class="section-title">
+            Contribution Form
+        </h2>
+
+        <p class="section-intro">
+            Complete the form below to submit your intended
+            contribution amount to the Nature Vance administrator.
+        </p>
+
+        <div class="form-wrap">
+
+            <form
+                action="https://formsubmit.co/cheehuant@gmail.com"
+                method="POST">
+
+                <!-- EMAIL SETTINGS -->
+                <input type="hidden"
+                       name="_subject"
+                       value="New Nature Vance Contribution Submission">
+
+                <input type="hidden"
+                       name="_template"
+                       value="table">
+
+                <input type="hidden"
+                       name="_captcha"
+                       value="true">
+
+                <input type="hidden"
+                       name="_next"
+                       value="https://formsubmit.co/thank-you">
+
+                <!-- NAME AND EMAIL -->
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="donorName">Full Name *</label>
+
+                        <input
+                            type="text"
+                            id="donorName"
+                            name="Full Name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorEmail">Email Address *</label>
+
+                        <input
+                            type="email"
+                            id="donorEmail"
+                            name="Email Address"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- AMOUNT -->
+                <div class="form-group">
+
+                    <label for="donationAmount">
+                        Contribution Amount (RM) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="donationAmount"
+                        name="Contribution Amount (RM)"
+                        placeholder="Enter your amount, e.g. 50"
+                        min="1"
+                        max="100000"
+                        step="0.01"
+                        required>
+
+                    <small>
+                        Enter any amount you wish to contribute.
+                        Minimum amount: RM1.
+                    </small>
+
+                </div>
+
+
+                <!-- PURPOSE -->
+                <div class="form-group">
+
+                    <label for="donationPurpose">
+                        Contribution Purpose *
+                    </label>
+
+                    <select
+                        id="donationPurpose"
+                        name="Contribution Purpose"
+                        required>
+
+                        <option value="">
+                            Select a purpose
+                        </option>
+
+                        <option value="Wildlife Protection">
+                            Wildlife Protection
+                        </option>
+
+                        <option value="Forest Conservation">
+                            Forest Conservation
+                        </option>
+
+                        <option value="Tree Planting">
+                            Tree Planting
+                        </option>
+
+                        <option value="Environmental Education">
+                            Environmental Education
+                        </option>
+
+                        <option value="General Environmental Support">
+                            General Environmental Support
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PAYMENT METHOD -->
+                <div class="form-group">
+
+                    <label for="paymentMethod">
+                        Preferred Payment Method
+                    </label>
+
+                    <select
+                        id="paymentMethod"
+                        name="Preferred Payment Method">
+
+                        <option value="Not Selected">
+                            Select a payment method
+                        </option>
+
+                        <option value="Online Banking">
+                            Online Banking
+                        </option>
+
+                        <option value="DuitNow QR">
+                            DuitNow QR
+                        </option>
+
+                        <option value="Bank Transfer">
+                            Bank Transfer
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="donorMessage">
+                        Additional Message
+                    </label>
+
+                    <textarea
+                        id="donorMessage"
+                        name="Additional Message"
+                        rows="5"
+                        placeholder="Write your message here..."></textarea>
+
+                </div>
+
+
+                <!-- CONFIRMATION -->
+                <div class="form-group">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="Information Confirmation"
+                            value="Confirmed"
+                            required>
+
+                        I confirm that the information provided
+                        is accurate.
+                    </label>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <div class="btn-row">
+
+                    <button
+                        type="submit"
+                        class="btn btn-green">
+                        Submit Contribution
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="btn btn-outline">
+                        Clear Form
+                    </button>
+
+                </div>
+
+                <p class="caption">
+                    Your submission will be sent to the
+                    administrator's email after email
+                    verification is completed.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAYMENT NOTICE -->
+<section class="section section-white">
+
+    <div class="container">
+
+        <div class="callout">
+
+            <h2>Important Payment Information</h2>
+
+            <p>
+                Nature Vance is an environmental awareness platform.
+                Submitting this form records your intended
+                contribution and sends the information to
+                the administrator.
+            </p>
+
+            <p>
+                This form does not automatically transfer money
+                or process online payments. The administrator
+                may contact you with further instructions.
+            </p>
+
+            <p>
+                Do not enter your bank password, PIN,
+                card details, or other sensitive financial
+                information into this form.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="section section-dark">
+
+    <div class="container cta">
+
+        <p class="eyebrow">EVERY ACTION COUNTS</p>
+
+        <h2>Protect Nature. Protect Our Future.</h2>
+
+        <p>
+            Your support and environmental awareness can
+            contribute to a better future for wildlife,
+            forests, and our planet.
+        </p>
+
+        <div class="btn-row">
+
+            <a href="conservation.html" class="btn btn-green">
+                Explore Conservation
+            </a>
+
+            <a href="contact.html" class="btn btn-outline">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>NATURE VANCE</h3>
+
+                <p>
+                    A web-based environmental awareness platform
+                    dedicated to promoting SDG 15 – Life on Land.
+                    Together, we can help protect our planet's
+                    natural environment.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="endangered.html">Animals</a>
+                    <a href="forests.html">Forests</a>
+                    <a href="facts.html">Facts & Figures</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Explore More</h3>
+
+                <div class="footer-links">
+                    <a href="conservation.html">Conservation</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="donation.html">Support Nature</a>
+                    <a href="contact.html">Contact</a>
+
+                    <a href="https://sdgs.un.org/goals/goal15"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        United Nations SDG 15
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>DO NOT BURN FORESTS – SAVE OUR WILDLIFE.</p>
+
+            <p>
+                &copy; <span data-current-year>2026</span>
+                Nature Vance. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
